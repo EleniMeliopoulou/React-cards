@@ -63,11 +63,28 @@ p,label,h2,h3,button {
     background: white;
     padding: 20px 30px;
     border-radius: 10px;
+    min-width: 300px;
     max-width: 500px;
     max-height: 800px;
     text-align: center;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     overflow: auto;
+}
+
+.close-modal-button {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: -20px;
+    margin-top: -10px;
+
+    svg{
+        stroke: hsla(0, 0%, 72%, 0.835);
+    }
+
+    svg:hover{
+        stroke: hsl(0, 0%, 47%);
+        cursor: pointer;
+    }
 }
 
 .cart_modal select {

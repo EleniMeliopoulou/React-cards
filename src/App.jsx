@@ -54,9 +54,9 @@ function App() {
   };
 
   const handleRemoveFromCart = (id) => {
-    const updatedCart = cart.filter(item => item.id !== id); 
-    setCart(updatedCart);   
-    setIsCartEmpty(updatedCart.length === 0);   
+    const updatedCart = cart.filter(item => item.id !== id);
+    setCart(updatedCart);
+    setIsCartEmpty(updatedCart.length === 0);
   };
 
   const handlePaymentChange = (e) => {
@@ -78,6 +78,11 @@ function App() {
     return (
       <div className="modal-overlay">
         <div className="cart_modal">
+          <div className='close-modal-button'>
+            <svg onClick={() => setShowCartModal(false)} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18" />
+              <path d="m6 6 12 12" /></svg>
+          </div>
           <h2>Your cart:</h2><hr />
 
           {cart.map(item => (
@@ -85,19 +90,22 @@ function App() {
               <img src={item.image} alt={item.name} />
               <p>{item.quantity} × {item.name} = </p>
               <p>{item.quantity * parseFloat(item.price)} €</p>
-              <button className='remove-btn' onClick={() => handleRemoveFromCart(item.id) }>Remove</button>
+              <button className='remove-btn' onClick={() => handleRemoveFromCart(item.id)}>Remove</button>
             </div>
           ))}
 
           <h3>Total: {total} €</h3>
-          {cartIsEmpty ? <p>Your cart is empty.</p> : <select value={payment} onChange={handlePaymentChange}>
-            <option value="Visa">Visa</option>
-            <option value="MasterCard">MasterCard</option>
-            <option value="Cash">Cash</option>
-          </select>}
-
-          <button className="success-btn" onClick={proceedWithOrder}>Proceed</button>
-          <button className="cancel-btn" onClick={() => setShowCartModal(false)}>Cancel</button>
+          {cartIsEmpty ? <p>Your cart is empty.</p> : <>
+            <select value={payment} onChange={handlePaymentChange}>
+              <option value="">Select an option</option>
+              <option value="Visa">Visa</option>
+              <option value="MasterCard">MasterCard</option>
+              <option value="Cash">Cash</option>
+            </select>
+            <p>Payment: {payment}</p>
+            <button className="success-btn" onClick={proceedWithOrder}>Proceed</button>
+            <button className="cancel-btn" onClick={() => setShowCartModal(false)}>Cancel</button>
+          </>}
         </div>
       </div>);
   };
