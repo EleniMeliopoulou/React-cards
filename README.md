@@ -6,7 +6,7 @@ or not and the menu will update accordingly, displaying different products. Ther
 ---
 
 ## Technologies Used
-* **Front-End:**
+* *Front-End:**
     * React with Vite 
     * CSS 
 
